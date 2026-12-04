@@ -46,7 +46,7 @@ public class HealthServlet extends HttpServlet {
 
     @GetMapping(value = "ordsHealth")
     public OrdsHealthResponse ordsHealth() throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "health");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "health");
 
         try {
             HttpEntity<OrdsHealthResponse> resp =

@@ -56,7 +56,7 @@ public class SenderService {
     }
 
     public int updateTransmissionSent(ReceiverPub xmlPub) throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "update-sent");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "update-sent");
 
         UpdateTransmissionRequest req = new UpdateTransmissionRequest();
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -137,7 +137,7 @@ public class SenderService {
     }
 
     private int revertSavingAndStatusUpdate(ReceiverPub xmlPub) throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "revert");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "revert");
 
         UpdateTransmissionRequest req = new UpdateTransmissionRequest();
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");

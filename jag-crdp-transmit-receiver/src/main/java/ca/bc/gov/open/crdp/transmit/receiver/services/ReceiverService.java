@@ -84,7 +84,7 @@ public class ReceiverService {
         regModFileIds.clear();
         partTwoIds.clear();
 
-        UriComponentsBuilder reqFileBuilder = UriComponentsBuilder.fromHttpUrl(host + "req-file");
+        UriComponentsBuilder reqFileBuilder = UriComponentsBuilder.fromUriString(host + "req-file");
 
         HttpEntity<GenerateIncomingReqFileResponse> reqFileResp = null;
         // Request part one and part two files

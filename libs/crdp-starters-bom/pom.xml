@@ -20,11 +20,7 @@
         <xmlschema-core.version>2.3.0</xmlschema-core.version>
         <xmlschema.version>1.4.7</xmlschema.version>
         <lombok.version>1.18.24</lombok.version>
-        <spring.security.test.version>6.5.11</spring.security.test.version>
-        <jackson.datatype.jsr310.version>2.21.7</jackson.datatype.jsr310.version>
-        <jackson.databind.version>2.21.7</jackson.databind.version>
         <splunk.javalogging.version>1.11.1</splunk.javalogging.version>
-        <spring-context.support.version>6.2.19</spring-context.support.version>
         <wsdl4j.version>1.6.3</wsdl4j.version>
         <jaxb-runtime.version>4.0.1</jaxb-runtime.version>
         <okhttp.version>4.12.0</okhttp.version>
@@ -35,9 +31,6 @@
         <apache.common.collections.version>3.2.2</apache.common.collections.version>
         <apache.common.beanutils.version>1.11.0</apache.common.beanutils.version>
         <junit.version>4.13.2</junit.version>
-        <spring.test.version>6.2.19</spring.test.version>
-        <spring.rabbit.test.version>3.2.12</spring.rabbit.test.version>
-        <spring.security.web.version>6.5.11</spring.security.web.version>
     </properties>
 
     <distributionManagement>
@@ -114,27 +107,6 @@
                 <optional>true</optional>
                 <version>${lombok.version}</version>
             </dependency>
-            <dependency>
-                <groupId>org.springframework</groupId>
-                <artifactId>spring-context-support</artifactId>
-                <version>${spring-context.support.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework.security</groupId>
-                <artifactId>spring-security-test</artifactId>
-                <scope>test</scope>
-                <version>${spring.security.test.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson.datatype.jsr310.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>${jackson.databind.version}</version>
-            </dependency>
 
             <!-- Splunk logging -->
             <dependency>
@@ -195,23 +167,6 @@
                 <artifactId>junit</artifactId>
                 <version>${junit.version}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework</groupId>
-                <artifactId>spring-test</artifactId>
-                <version>${spring.test.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework.amqp</groupId>
-                <artifactId>spring-rabbit-test</artifactId>
-                <scope>test</scope>
-                <version>${spring.rabbit.test.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework.security</groupId>
-                <artifactId>spring-security-web</artifactId>
-                <version>${spring.security.web.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
