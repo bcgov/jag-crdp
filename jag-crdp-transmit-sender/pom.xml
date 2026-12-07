@@ -6,11 +6,11 @@
     <parent>
         <artifactId>jag-crdp</artifactId>
         <groupId>ca.bc.gov.open</groupId>
-        <version>1.0.0</version>
+        <version>1.0.2-SNAPSHOT</version>
     </parent>
 
     <artifactId>jag-crdp-transmit-sender</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.2-SNAPSHOT</version>
     <name>jag-crdp-transmit-sender</name>
 
     <properties>
@@ -31,13 +31,13 @@
         <dependency>
             <groupId>ca.bc.gov.open</groupId>
             <artifactId>jag-crdp-common-models</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>ca.bc.gov.open</groupId>
             <artifactId>jag-crdp-transmit-models</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -206,7 +206,7 @@
             <dependency>
                 <groupId>ca.bc.gov.open</groupId>
                 <artifactId>crdp-starters-bom</artifactId>
-                <version>1.0.0</version>
+                <version>1.0.2-SNAPSHOT</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

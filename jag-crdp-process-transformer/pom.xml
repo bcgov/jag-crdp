@@ -5,11 +5,11 @@
     <parent>
         <groupId>ca.bc.gov.open</groupId>
         <artifactId>jag-crdp</artifactId>
-        <version>1.0.0</version>
+        <version>1.0.2-SNAPSHOT</version>
     </parent>
 
     <artifactId>jag-crdp-process-transformer</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.2-SNAPSHOT</version>
     <name>jag-crdp-process-transformer</name>
 
     <properties>
@@ -30,13 +30,13 @@
         <dependency>
             <groupId>ca.bc.gov.open</groupId>
             <artifactId>jag-crdp-common-models</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>ca.bc.gov.open</groupId>
             <artifactId>jag-crdp-process-models</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.2-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -215,7 +215,7 @@
             <dependency>
                 <groupId>ca.bc.gov.open</groupId>
                 <artifactId>crdp-starters-bom</artifactId>
-                <version>1.0.0</version>
+                <version>1.0.2-SNAPSHOT</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
