@@ -1,6 +1,7 @@
 # jag-crdp
 
 [![Lifecycle:Experimental](https://img.shields.io/badge/Lifecycle-Experimental-339999)](https://github.com/bcgov/jag-crdp)
+[![Build and Test](https://github.com/bcgov/jag-crdp/actions/workflows/build.yml/badge.svg)](https://github.com/bcgov/jag-crdp/actions/workflows/build.yml)
 
 ### Recommended Tools
 * Intellij
