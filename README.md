@@ -1,8 +1,7 @@
 # jag-crdp
 
 [![Lifecycle:Experimental](https://img.shields.io/badge/Lifecycle-Experimental-339999)](https://github.com/bcgov/jag-crdp)
-[![Maintainability](https://api.codeclimate.com/v1/badges/a492f352f279a2d1621e/maintainability)](https://codeclimate.com/github/bcgov/jag-crdp/maintainability)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/a492f352f279a2d1621e/test_coverage)](https://codeclimate.com/github/bcgov/jag-crdp/test_coverage)
+[![Build and Test](https://github.com/bcgov/jag-crdp/actions/workflows/build.yml/badge.svg)](https://github.com/bcgov/jag-crdp/actions/workflows/build.yml)
 
 ### Recommended Tools
 * Intellij
@@ -17,8 +16,6 @@
 Local Host: http://127.0.0.1:8080
 
 Actuator Endpoint Local: http://localhost:8080/actuator/health
-
-Code Climate: https://codeclimate.com/github/bcgov/jag-crdp
 
 WSDL Endpoint Local: N/A
 
