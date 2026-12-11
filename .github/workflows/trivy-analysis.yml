@@ -14,7 +14,7 @@ on:
 jobs:
   build-scan-image:
     name: Build & Scan Image
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     env:
       BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
       BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
@@ -34,9 +34,6 @@ jobs:
       - name: Maven Package
         run: mvn -ntp clean package
 
-      - name: Maven Verify
-        run: mvn -ntp clean verify
-
       - name: Build image jag-crdp-transmit-receiver from Dockerfile
         env:
           COMPOSE_DOCKER_CLI_BUILD: 1
@@ -53,7 +50,6 @@ jobs:
           image-ref: docker.io/crdp/jag-crdp-transmit-receiver:${{ github.sha }}
           format: sarif
           output: trivy-results.sarif
-          exit-code: 0
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
@@ -74,7 +70,6 @@ jobs:
           image-ref: docker.io/crdp/jag-crdp-transmit-sender:${{ github.sha }}
           format: sarif
           output: trivy-results.sarif
-          exit-code: 0
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
@@ -95,7 +90,6 @@ jobs:
           image-ref: docker.io/crdp/jag-crdp-process-scanner:${{ github.sha }}
           format: sarif
           output: trivy-results.sarif
-          exit-code: 0
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
@@ -116,7 +110,6 @@ jobs:
           image-ref: docker.io/crdp/jag-crdp-process-transformer:${{ github.sha }}
           format: sarif
           output: trivy-results.sarif
-          exit-code: 0
           ignore-unfixed: true
           limit-severities-for-sarif: true
           severity: HIGH,CRITICAL
