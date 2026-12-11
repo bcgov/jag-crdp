@@ -210,7 +210,7 @@ public class TransformerService {
         }
 
         log.info("validation completed");
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "process-audit");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "process-audit");
 
         InputStream xmlFile = fileService.getContent(fileName);
         byte[] file = IOUtils.toByteArray(xmlFile);
@@ -257,7 +257,7 @@ public class TransformerService {
         if (!validateXml(statusSchemaPath, fileName)) {
             throw new IOException("XML file schema validation failed. fileName: " + fileName);
         }
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "process-status");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "process-status");
 
         InputStream xmlFile = fileService.getContent(fileName);
         byte[] file = IOUtils.toByteArray(xmlFile);
@@ -302,7 +302,7 @@ public class TransformerService {
 
     public void saveError(String errMsg, String date, String fileName, byte[] fileContentXml)
             throws JsonProcessingException {
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "err/save");
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "err/save");
         SaveErrorRequest req = new SaveErrorRequest(errMsg, date, fileName, fileContentXml);
         HttpEntity<SaveErrorRequest> payload = new HttpEntity<>(req, new HttpHeaders());
         try {
@@ -397,7 +397,7 @@ public class TransformerService {
         xmlFile.close();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(host + "doc/status")
+                UriComponentsBuilder.fromUriString(host + "doc/status")
                         .queryParam("processedDate", processedDate)
                         .queryParam("fileName", fileName);
 
@@ -431,7 +431,7 @@ public class TransformerService {
         GuidMapDocument guidMapDocument = new GuidMapDocument("1", new ArrayList<>());
         if (resp.getBody().get("status").equals("N")) {
             List<String> pdfs = extractPDFFileNames(folderName);
-            UriComponentsBuilder builder2 = UriComponentsBuilder.fromHttpUrl(host + "doc/save");
+            UriComponentsBuilder builder2 = UriComponentsBuilder.fromUriString(host + "doc/save");
             for (String pdf : pdfs) {
                 InputStream pdfStream = fileService.getContent(pdf);
                 SavePDFDocumentRequest req =
@@ -493,7 +493,7 @@ public class TransformerService {
                                     .encodeToString(xml.getBytes(StandardCharsets.UTF_8)));
             if (folderShortName.equals("CCs")) {
                 UriComponentsBuilder builder3 =
-                        UriComponentsBuilder.fromHttpUrl(host + "doc/processCCs");
+                        UriComponentsBuilder.fromUriString(host + "doc/processCCs");
                 HttpEntity<ProcessXMLRequest> payload = new HttpEntity<>(req, new HttpHeaders());
                 try {
                     HttpEntity<ProcessCCsResponse> response =
@@ -529,7 +529,7 @@ public class TransformerService {
                 }
             } else if (folderShortName.equals("Letters")) {
                 UriComponentsBuilder builder3 =
-                        UriComponentsBuilder.fromHttpUrl(host + "doc/processLetters");
+                        UriComponentsBuilder.fromUriString(host + "doc/processLetters");
                 HttpEntity<ProcessXMLRequest> payload = new HttpEntity<>(req, new HttpHeaders());
                 try {
                     HttpEntity<ProcessLettersResponse> response =
@@ -583,7 +583,7 @@ public class TransformerService {
     public void processReportsSvc(String folderName, String processedDate) throws IOException {
         List<String> pdfs = extractPDFFileNames(folderName);
         for (String pdf : pdfs) {
-            UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(host + "rpt");
+            UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(host + "rpt");
 
             InputStream reqPDF = fileService.getContent(pdf);
             byte[] file = IOUtils.toByteArray(reqPDF);
